@@ -1,0 +1,346 @@
+:root {
+    --color-bg: #EAE6DF;
+    /* Textured Cream/Beige */
+    --color-text: #2C2A26;
+    /* Dark Charcoal for contrast */
+    --color-accent: #C2A878;
+    /* Soft Gold */
+    --color-secondary: #8E8B82;
+    /* Warm Grey/Stone */
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Inter', sans-serif;
+    --easing: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('https://fonts.gstatic.com/s/playfairdisplay/v30/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmj5BN2FcE.woff2') format('woff2');
+    font-weight: 400 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    cursor: none;
+    /* Custom cursor implementation later if needed, or just default */
+}
+
+/* Texture Overlay */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: overlay;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+}
+
+.hero-text {
+    font-size: clamp(3rem, 8vw, 10rem);
+    text-align: center;
+    color: #fff;
+    mix-blend-mode: exclusion;
+    z-index: 10;
+    opacity: 0;
+    /* Animated in */
+}
+
+.subtitle {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* Layout Util */
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 4vw;
+}
+
+.section {
+    padding: 15vh 0;
+    position: relative;
+}
+
+/* Images */
+img {
+    max-width: 100%;
+    display: block;
+    user-select: none;
+}
+
+/* Smooth Scroll Container */
+.smooth-wrapper {
+    overflow: hidden;
+    width: 100%;
+}
+
+/* Custom Selection */
+::selection {
+    background: var(--color-accent);
+    color: #fff;
+}
+
+/* --- CURTAIN REVEAL --- */
+.curtain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 100;
+    pointer-events: none;
+    display: flex;
+}
+
+.curtain-left,
+.curtain-right {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+}
+
+.curtain-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.95;
+    filter: brightness(0.9) sepia(0.2);
+}
+
+/* --- HERO SECTION --- */
+.hero-section {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120%;
+    /* Taller for parallax */
+    z-index: -1;
+}
+
+.hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.8);
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 10;
+    mix-blend-mode: normal;
+}
+
+.logo-text {
+    font-family: var(--font-serif);
+    font-size: clamp(4rem, 15vw, 12rem);
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+.hero-sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: var(--color-accent);
+    margin-top: 1rem;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* --- FOUNDER SECTION --- */
+.founder-section {
+    background: var(--color-bg);
+    padding: 20vh 0;
+    position: relative;
+    z-index: 2;
+}
+
+.off-grid-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+@media (min-width: 900px) {
+    .off-grid-layout {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.text-block {
+    flex: 1;
+    max-width: 600px;
+    padding: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.text-block h2 {
+    font-size: clamp(3rem, 5vw, 5rem);
+    margin-bottom: 2rem;
+    color: var(--color-text);
+}
+
+.bio-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--color-secondary);
+    font-weight: 300;
+    margin-bottom: 2rem;
+}
+
+.image-block {
+    flex: 1;
+    height: 70vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-block img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.1s linear;
+}
+
+/* --- PROJECTS SECTION --- */
+.projects-section {
+    padding: 15vh 0;
+    background-color: #1a1a1a;
+    /* Dark contrast */
+    color: #EAE6DF;
+}
+
+.section-title {
+    font-size: clamp(3rem, 6vw, 6rem);
+    margin-bottom: 4rem;
+    text-align: right;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 2rem;
+}
+
+.project-item {
+    position: relative;
+    height: 80vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 3rem;
+}
+
+.project-item img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+    transition: opacity 0.5s ease;
+    z-index: 0;
+}
+
+.project-item:hover img {
+    opacity: 1;
+}
+
+.project-info {
+    position: relative;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-left: 2px solid var(--color-accent);
+}
+
+.project-info h3 {
+    font-size: 3rem;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+/* --- FOOTER --- */
+.footer-section {
+    background-color: #0f0f0f;
+    color: #8E8B82;
+    padding: 10vh 0 5vh;
+    text-align: center;
+}
+
+.footer-brand h2 {
+    font-size: 8rem;
+    color: #222;
+    margin-bottom: 2rem;
+}
+
+.footer-contact a {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-size: 1.2rem;
+    display: inline-block;
+    margin-top: 1rem;
+}
